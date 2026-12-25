@@ -56,7 +56,7 @@ Todo con un corpus **sintético** generado desde una semilla: 60 documentos por 
 | Exactitud por campo con ruido 0 / 1 / 2 / 3 | tolerante **1,000 / 1,000 / 1,000 / 0,894**; línea base de patrones exactos **1,000 / 0,957 / 0,370 / 0,202** |
 | Documento con *todos* los campos bien, ruido 3 | tolerante 0,38; línea base 0,00 |
 | Cruce con PDF editado después del XML, ruido 0-2 | los 6 tipos de edición (total, neto, montos coherentes, folio, RUT emisor, fecha) se marcan al **100 %**; 0 de 60 PDF intactos marcados |
-| Cruce con ruido 3 | 90-100 % como MISMATCH y 100 % marcado en total. **Pero 37 de 60 PDF intactos también se marcan** (23 REVIEW y 13 MISMATCH): con ese daño la herramienta no distingue un escaneo dañado de un documento alterado y lo pasa a una persona |
+| Cruce con ruido 3 | 90-100 % como MISMATCH y 100 % marcado en total. **Pero 37 de 60 PDF intactos también se marcan** (24 REVIEW y 13 MISMATCH): con ese daño la herramienta no distingue un escaneo dañado de un documento alterado y lo pasa a una persona |
 | Línea base: comparar solo el total | detecta 0 % de ediciones de folio, RUT o fecha, y no detecta 45-73 % de las de total con ruido 2-3 porque responde OK cuando no puede leer |
 | Línea base: juzgar el PDF por su propia aritmética | detecta un cambio solo del total, pero **0 % de una edición que cambia neto, IVA y total de forma coherente** (el cruce con el XML detecta 100 %) |
 

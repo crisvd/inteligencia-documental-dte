@@ -79,7 +79,7 @@ Everything below is on a **synthetic** corpus generated from a seed (`dtedoc/cor
 | Field extraction, field accuracy at noise 0 / 1 / 2 / 3 | tolerant **1.000 / 1.000 / 1.000 / 0.894**; naive exact-pattern baseline **1.000 / 0.957 / 0.370 / 0.202** |
 | Extraction, *every* field of the document right, at noise 3 | tolerant 0.38; naive 0.00 |
 | Cross-check, PDF edited after the XML, noise 0-2 | all 6 edit kinds (total, net, coherent amounts, folio, issuer RUT, date) flagged **100%**; 0 of 60 untouched PDFs flagged |
-| Cross-check at noise 3 | 90-100% reported as MISMATCH, 100% flagged at all (the rest become REVIEW). **But 37 of 60 untouched PDFs are also flagged** (23 REVIEW, 13 MISMATCH on the held-out split): at that damage level the tool cannot tell a damaged scan from an altered document and sends the case to a person |
+| Cross-check at noise 3 | 90-100% reported as MISMATCH, 100% flagged at all (the rest become REVIEW). **But 37 of 60 untouched PDFs are also flagged** (24 REVIEW, 13 MISMATCH on the held-out split): at that damage level the tool cannot tell a damaged scan from an altered document and sends the case to a person |
 | Baseline: compare only the total | catches 0% of folio / RUT / date edits and a net-only edit, and misses 45-73% of total edits at noise 2-3 because it passes silently when the total is unreadable |
 | Baseline: judge the PDF by its own arithmetic | catches a total-only edit, but **0% of an edit that changes net, IVA and total consistently** (the cross-check catches 100%) |
 
