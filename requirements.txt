@@ -1,0 +1,3 @@
+reportlab>=4
+pymupdf>=1.24
+defusedxml>=0.7

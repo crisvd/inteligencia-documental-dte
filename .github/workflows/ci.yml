@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Unit and security tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Dev evaluation with thresholds
+        run: python -m dtedoc eval --gate > /dev/null
+      - name: Sample XML is reproducible
+        run: |
+          python -m dtedoc generate --out data/sample
+          git diff --exit-code -- 'data/sample/*.xml'
+      - name: Command line end to end
+        run: |
+          python -m dtedoc validate data/sample/factura_33_ok.xml
+          python -m dtedoc crosscheck data/sample/factura_33_ok.xml data/sample/factura_33_ok.pdf
+          if python -m dtedoc crosscheck data/sample/factura_33_ok.xml data/sample/factura_33_pdf_adulterado.pdf; then echo "tampered PDF was not caught"; exit 1; fi
+          if python -m dtedoc validate data/sample/ataque_xxe.xml; then echo "XXE file was accepted"; exit 1; fi
