@@ -122,6 +122,7 @@ def _ted(d: Dte, add) -> None:
     diffs = [n for n, a, b in (("RE", t.re, d.rut_emisor), ("TD", t.td, d.tipo), ("F", t.f, d.folio),
                                ("FE", t.fe, d.fecha), ("RR", t.rr, d.rut_receptor), ("MNT", t.mnt, d.total))
              if a != b]
+    add("TED_NOT_VERIFIED", "info", "TED/CAF signatures present but NOT cryptographically verified here")
     if diffs:
         add("TED_MISMATCH", "error", f"TED fields differ from the header: {', '.join(diffs)}")
     if d.folio is not None and t.caf_d is not None and t.caf_h is not None and not t.caf_d <= d.folio <= t.caf_h:

@@ -1,0 +1,513 @@
+{
+  "legit": {
+    "rsa-sha1": {
+      "n": 60,
+      "verified": 60,
+      "false_rejects": 0,
+      "ms_per_document": 15.7
+    },
+    "rsa-sha256": {
+      "n": 60,
+      "verified": 60,
+      "false_rejects": 0,
+      "ms_per_document": 4.9
+    }
+  },
+  "attacks": {
+    "documents": [
+      0,
+      2,
+      5
+    ],
+    "attacks": 47,
+    "families": {
+      "content": {
+        "runs": 27,
+        "accepted": 0,
+        "rejected_with_expected_code": 27
+      },
+      "ted": {
+        "runs": 18,
+        "accepted": 0,
+        "rejected_with_expected_code": 18
+      },
+      "key": {
+        "runs": 18,
+        "accepted": 0,
+        "rejected_with_expected_code": 18
+      },
+      "cert": {
+        "runs": 15,
+        "accepted": 0,
+        "rejected_with_expected_code": 15
+      },
+      "wrapping": {
+        "runs": 24,
+        "accepted": 0,
+        "rejected_with_expected_code": 24
+      },
+      "uri": {
+        "runs": 18,
+        "accepted": 0,
+        "rejected_with_expected_code": 18
+      },
+      "transform": {
+        "runs": 12,
+        "accepted": 0,
+        "rejected_with_expected_code": 12
+      },
+      "algorithm": {
+        "runs": 9,
+        "accepted": 0,
+        "rejected_with_expected_code": 9
+      }
+    },
+    "detail": {
+      "edit_total": {
+        "family": "content",
+        "expect": [
+          "SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "edit_folio": {
+        "family": "content",
+        "expect": [
+          "SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "edit_issuer_rut": {
+        "family": "content",
+        "expect": [
+          "SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "edit_date": {
+        "family": "content",
+        "expect": [
+          "SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "edit_line_amount": {
+        "family": "content",
+        "expect": [
+          "SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "edit_total_and_ted_amount": {
+        "family": "content",
+        "expect": [
+          "SIGNATURE_INVALID",
+          "TED_SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "edit_ted_amount_only": {
+        "family": "content",
+        "expect": [
+          "SIGNATURE_INVALID",
+          "TED_SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "digest_recomputed_not_resigned": {
+        "family": "content",
+        "expect": [
+          "SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "signature_value_bitflip": {
+        "family": "content",
+        "expect": [
+          "SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "frmt_bitflip": {
+        "family": "ted",
+        "expect": [
+          "SIGNATURE_INVALID",
+          "TED_SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "frma_bitflip": {
+        "family": "ted",
+        "expect": [
+          "CAF_SIGNATURE_INVALID",
+          "SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "caf_key_swapped_by_insider": {
+        "family": "ted",
+        "expect": [
+          "CAF_SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "caf_from_attacker_authority": {
+        "family": "ted",
+        "expect": [
+          "CAF_SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "caf_issued_to_another_rut": {
+        "family": "ted",
+        "expect": [
+          "CAF_MISMATCH"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "insider_edits_amount_and_resigns": {
+        "family": "ted",
+        "expect": [
+          "TED_SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "attacker_ca_and_certificate": {
+        "family": "key",
+        "expect": [
+          "SIGNATURE_UNTRUSTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "attacker_ca_certificate_on_xmldsig": {
+        "family": "key",
+        "expect": [
+          "SIGNATURE_UNTRUSTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "legit_cert_attacker_key": {
+        "family": "key",
+        "expect": [
+          "SIGNATURE_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "keyvalue_swapped": {
+        "family": "key",
+        "expect": [
+          "SIGNATURE_UNTRUSTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "no_keyinfo": {
+        "family": "key",
+        "expect": [
+          "SIGNATURE_UNTRUSTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "bare_key_without_certificate": {
+        "family": "key",
+        "expect": [
+          "SIGNATURE_UNTRUSTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "signer_certificate_expired": {
+        "family": "cert",
+        "expect": [
+          "SIGNATURE_CERT_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "signer_certificate_not_yet_valid": {
+        "family": "cert",
+        "expect": [
+          "SIGNATURE_CERT_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "certificate_without_signature_usage": {
+        "family": "cert",
+        "expect": [
+          "SIGNATURE_CERT_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "certificate_is_a_ca": {
+        "family": "cert",
+        "expect": [
+          "SIGNATURE_CERT_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "trust_anchor_expired": {
+        "family": "cert",
+        "expect": [
+          "SIGNATURE_CERT_INVALID"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "xsw_original_hidden_in_object": {
+        "family": "wrapping",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "xsw_forged_reuses_signed_id": {
+        "family": "wrapping",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "xsw_two_documentos": {
+        "family": "wrapping",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "xsw_borrowed_signature_of_other_dte": {
+        "family": "wrapping",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "partial_coverage_encabezado_only": {
+        "family": "wrapping",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "two_signatures": {
+        "family": "wrapping",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "signature_in_foreign_namespace": {
+        "family": "wrapping",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "signature_moved_inside_documento": {
+        "family": "wrapping",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "uri_empty_whole_document": {
+        "family": "uri",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "uri_xpointer": {
+        "family": "uri",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "uri_external_http": {
+        "family": "uri",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "uri_external_file": {
+        "family": "uri",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "uri_wrong_case": {
+        "family": "uri",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "uri_leading_space": {
+        "family": "uri",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "transform_xpath": {
+        "family": "transform",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "transform_xslt": {
+        "family": "transform",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "transform_base64": {
+        "family": "transform",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "second_reference": {
+        "family": "transform",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "algorithm_rsa_md5": {
+        "family": "algorithm",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "algorithm_hmac_confusion": {
+        "family": "algorithm",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      },
+      "digest_md5": {
+        "family": "algorithm",
+        "expect": [
+          "SIGNATURE_STRUCTURE_REJECTED"
+        ],
+        "accepted": 0,
+        "runs": 3
+      }
+    }
+  },
+  "mutation": {
+    "parser_agreement": [],
+    "namespace_check": [],
+    "signature_position": [
+      "two_signatures"
+    ],
+    "signature_inside_documento": [],
+    "single_reference": [
+      "second_reference"
+    ],
+    "algorithm_allowlist": [
+      "algorithm_rsa_md5",
+      "digest_md5"
+    ],
+    "uri_syntax": [],
+    "transform_allowlist": [
+      "transform_base64",
+      "transform_xpath",
+      "transform_xslt"
+    ],
+    "unique_id": [],
+    "reference_binds_documento": [
+      "partial_coverage_encabezado_only",
+      "xsw_borrowed_signature_of_other_dte",
+      "xsw_original_hidden_in_object"
+    ],
+    "digest_check": [
+      "edit_date",
+      "edit_folio",
+      "edit_issuer_rut",
+      "edit_line_amount",
+      "edit_total"
+    ],
+    "signature_value_check": [
+      "digest_recomputed_not_resigned",
+      "legit_cert_attacker_key",
+      "signature_value_bitflip"
+    ],
+    "cert_chain": [
+      "attacker_ca_certificate_on_xmldsig"
+    ],
+    "cert_validity": [
+      "signer_certificate_expired",
+      "signer_certificate_not_yet_valid",
+      "trust_anchor_expired"
+    ],
+    "cert_key_usage": [
+      "certificate_is_a_ca",
+      "certificate_without_signature_usage"
+    ],
+    "key_size": [],
+    "keyvalue_matches_cert": [
+      "keyvalue_swapped"
+    ],
+    "frma_check": [
+      "caf_from_attacker_authority",
+      "caf_key_swapped_by_insider"
+    ],
+    "frmt_check": [
+      "insider_edits_amount_and_resigns"
+    ],
+    "caf_matches_dd": [
+      "caf_issued_to_another_rut"
+    ]
+  }
+}

@@ -1,0 +1,653 @@
+{
+  "split": "ocr_dev",
+  "doc_seeds": [
+    0,
+    29
+  ],
+  "engine": "rapidocr-onnxruntime 1.4.4",
+  "conditions": {
+    "clean": {
+      "condition": {
+        "dpi": 150
+      },
+      "mean_ocr_confidence": 0.98,
+      "extraction": {
+        "tolerant_raw": {
+          "field_accuracy": 0.9447,
+          "all_fields_correct": 0.5667,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 0.567,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "tolerant_adapted": {
+          "field_accuracy": 1.0,
+          "all_fields_correct": 1.0,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 1.0,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "naive": {
+          "field_accuracy": 0.2723,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 0.0,
+            "folio": 0.133,
+            "fecha": 0.0,
+            "rut_emisor": 0.033,
+            "rut_receptor": 0.067,
+            "total": 0.533,
+            "neto": 0.68,
+            "iva": 0.96,
+            "exento": 0.0
+          }
+        }
+      },
+      "crosscheck": {
+        "clean": {
+          "raw": {
+            "OK": 17,
+            "REVIEW": 13,
+            "MISMATCH": 0
+          },
+          "adapted": {
+            "OK": 30,
+            "REVIEW": 0,
+            "MISMATCH": 0
+          },
+          "n": 30,
+          "naive_flag": 0,
+          "internal_flag": 0
+        },
+        "tampered": {
+          "total": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 13,
+            "pdf_arithmetic_only": 30
+          },
+          "coherent": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 13,
+            "pdf_arithmetic_only": 0
+          }
+        }
+      }
+    },
+    "blur": {
+      "condition": {
+        "dpi": 150,
+        "blur": 1.4
+      },
+      "mean_ocr_confidence": 0.98,
+      "extraction": {
+        "tolerant_raw": {
+          "field_accuracy": 0.8723,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 0.0,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "tolerant_adapted": {
+          "field_accuracy": 1.0,
+          "all_fields_correct": 1.0,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 1.0,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "naive": {
+          "field_accuracy": 0.0213,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 0.0,
+            "folio": 0.0,
+            "fecha": 0.0,
+            "rut_emisor": 0.0,
+            "rut_receptor": 0.0,
+            "total": 0.0,
+            "neto": 0.12,
+            "iva": 0.08,
+            "exento": 0.0
+          }
+        }
+      },
+      "crosscheck": {
+        "clean": {
+          "raw": {
+            "OK": 0,
+            "REVIEW": 30,
+            "MISMATCH": 0
+          },
+          "adapted": {
+            "OK": 30,
+            "REVIEW": 0,
+            "MISMATCH": 0
+          },
+          "n": 30,
+          "naive_flag": 0,
+          "internal_flag": 0
+        },
+        "tampered": {
+          "total": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 0,
+            "pdf_arithmetic_only": 30
+          },
+          "coherent": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 0,
+            "pdf_arithmetic_only": 0
+          }
+        }
+      }
+    },
+    "noise": {
+      "condition": {
+        "dpi": 150,
+        "noise": 22.0
+      },
+      "mean_ocr_confidence": 0.965,
+      "extraction": {
+        "tolerant_raw": {
+          "field_accuracy": 0.9574,
+          "all_fields_correct": 0.6667,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 0.667,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "tolerant_adapted": {
+          "field_accuracy": 1.0,
+          "all_fields_correct": 1.0,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 1.0,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "naive": {
+          "field_accuracy": 0.0383,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 0.0,
+            "folio": 0.0,
+            "fecha": 0.0,
+            "rut_emisor": 0.0,
+            "rut_receptor": 0.0,
+            "total": 0.0,
+            "neto": 0.24,
+            "iva": 0.12,
+            "exento": 0.0
+          }
+        }
+      },
+      "crosscheck": {
+        "clean": {
+          "raw": {
+            "OK": 20,
+            "REVIEW": 10,
+            "MISMATCH": 0
+          },
+          "adapted": {
+            "OK": 30,
+            "REVIEW": 0,
+            "MISMATCH": 0
+          },
+          "n": 30,
+          "naive_flag": 0,
+          "internal_flag": 0
+        },
+        "tampered": {
+          "total": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 0,
+            "pdf_arithmetic_only": 30
+          },
+          "coherent": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 0,
+            "pdf_arithmetic_only": 0
+          }
+        }
+      }
+    },
+    "skew": {
+      "condition": {
+        "dpi": 150,
+        "skew": 2.0
+      },
+      "mean_ocr_confidence": 0.977,
+      "extraction": {
+        "tolerant_raw": {
+          "field_accuracy": 0.9404,
+          "all_fields_correct": 0.5333,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 0.533,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "tolerant_adapted": {
+          "field_accuracy": 1.0,
+          "all_fields_correct": 1.0,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 1.0,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "naive": {
+          "field_accuracy": 0.417,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 0.0,
+            "folio": 0.133,
+            "fecha": 0.0,
+            "rut_emisor": 0.0,
+            "rut_receptor": 0.6,
+            "total": 0.767,
+            "neto": 0.96,
+            "iva": 1.0,
+            "exento": 0.8
+          }
+        }
+      },
+      "crosscheck": {
+        "clean": {
+          "raw": {
+            "OK": 16,
+            "REVIEW": 14,
+            "MISMATCH": 0
+          },
+          "adapted": {
+            "OK": 30,
+            "REVIEW": 0,
+            "MISMATCH": 0
+          },
+          "n": 30,
+          "naive_flag": 0,
+          "internal_flag": 0
+        },
+        "tampered": {
+          "total": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 27,
+            "pdf_arithmetic_only": 30
+          },
+          "coherent": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 27,
+            "pdf_arithmetic_only": 0
+          }
+        }
+      }
+    },
+    "lowdpi": {
+      "condition": {
+        "dpi": 80
+      },
+      "mean_ocr_confidence": 0.973,
+      "extraction": {
+        "tolerant_raw": {
+          "field_accuracy": 0.9745,
+          "all_fields_correct": 0.8,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 0.8,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "tolerant_adapted": {
+          "field_accuracy": 1.0,
+          "all_fields_correct": 1.0,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 1.0,
+            "rut_emisor": 1.0,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "naive": {
+          "field_accuracy": 0.583,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 0.0,
+            "folio": 0.7,
+            "fecha": 0.0,
+            "rut_emisor": 0.4,
+            "rut_receptor": 0.733,
+            "total": 0.933,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 0.8
+          }
+        }
+      },
+      "crosscheck": {
+        "clean": {
+          "raw": {
+            "OK": 24,
+            "REVIEW": 6,
+            "MISMATCH": 0
+          },
+          "adapted": {
+            "OK": 30,
+            "REVIEW": 0,
+            "MISMATCH": 0
+          },
+          "n": 30,
+          "naive_flag": 0,
+          "internal_flag": 0
+        },
+        "tampered": {
+          "total": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 29,
+            "pdf_arithmetic_only": 30
+          },
+          "coherent": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 26,
+            "pdf_arithmetic_only": 0
+          }
+        }
+      }
+    },
+    "jpeg": {
+      "condition": {
+        "dpi": 150,
+        "jpeg": 15
+      },
+      "mean_ocr_confidence": 0.968,
+      "extraction": {
+        "tolerant_raw": {
+          "field_accuracy": 0.8553,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 0.0,
+            "rut_emisor": 0.867,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "tolerant_adapted": {
+          "field_accuracy": 0.983,
+          "all_fields_correct": 0.8667,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 1.0,
+            "fecha": 1.0,
+            "rut_emisor": 0.867,
+            "rut_receptor": 1.0,
+            "total": 1.0,
+            "neto": 1.0,
+            "iva": 1.0,
+            "exento": 1.0
+          }
+        },
+        "naive": {
+          "field_accuracy": 0.0,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 0.0,
+            "folio": 0.0,
+            "fecha": 0.0,
+            "rut_emisor": 0.0,
+            "rut_receptor": 0.0,
+            "total": 0.0,
+            "neto": 0.0,
+            "iva": 0.0,
+            "exento": 0.0
+          }
+        }
+      },
+      "crosscheck": {
+        "clean": {
+          "raw": {
+            "OK": 0,
+            "REVIEW": 30,
+            "MISMATCH": 0
+          },
+          "adapted": {
+            "OK": 26,
+            "REVIEW": 4,
+            "MISMATCH": 0
+          },
+          "n": 30,
+          "naive_flag": 0,
+          "internal_flag": 0
+        },
+        "tampered": {
+          "total": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 0,
+            "pdf_arithmetic_only": 30
+          },
+          "coherent": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 0,
+            "pdf_arithmetic_only": 0
+          }
+        }
+      }
+    },
+    "hard": {
+      "condition": {
+        "dpi": 100,
+        "blur": 1.0,
+        "noise": 14.0,
+        "skew": 1.5,
+        "jpeg": 30
+      },
+      "mean_ocr_confidence": 0.942,
+      "extraction": {
+        "tolerant_raw": {
+          "field_accuracy": 0.4383,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 0.1,
+            "fecha": 0.4,
+            "rut_emisor": 0.367,
+            "rut_receptor": 1.0,
+            "total": 0.1,
+            "neto": 0.16,
+            "iva": 0.4,
+            "exento": 0.0
+          }
+        },
+        "tolerant_adapted": {
+          "field_accuracy": 0.5064,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 1.0,
+            "folio": 0.1,
+            "fecha": 0.933,
+            "rut_emisor": 0.367,
+            "rut_receptor": 1.0,
+            "total": 0.1,
+            "neto": 0.16,
+            "iva": 0.4,
+            "exento": 0.0
+          }
+        },
+        "naive": {
+          "field_accuracy": 0.0,
+          "all_fields_correct": 0.0,
+          "by_field": {
+            "tipo": 0.0,
+            "folio": 0.0,
+            "fecha": 0.0,
+            "rut_emisor": 0.0,
+            "rut_receptor": 0.0,
+            "total": 0.0,
+            "neto": 0.0,
+            "iva": 0.0,
+            "exento": 0.0
+          }
+        }
+      },
+      "crosscheck": {
+        "clean": {
+          "raw": {
+            "OK": 0,
+            "REVIEW": 0,
+            "MISMATCH": 30
+          },
+          "adapted": {
+            "OK": 0,
+            "REVIEW": 0,
+            "MISMATCH": 30
+          },
+          "n": 30,
+          "naive_flag": 0,
+          "internal_flag": 30
+        },
+        "tampered": {
+          "total": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 0,
+            "pdf_arithmetic_only": 30
+          },
+          "coherent": {
+            "n": 30,
+            "raw_flagged": 30,
+            "raw_mismatch": 30,
+            "adapted_flagged": 30,
+            "adapted_mismatch": 30,
+            "naive_total_only": 0,
+            "pdf_arithmetic_only": 30
+          }
+        }
+      }
+    }
+  },
+  "engine_calls": {
+    "calls": 0,
+    "seconds": 0.0
+  },
+  "template": "one synthetic template (Helvetica 11 pt, black on white)"
+}

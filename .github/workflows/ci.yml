@@ -12,12 +12,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install
+      - name: Install core dependencies
         run: pip install -r requirements.txt
-      - name: Unit and security tests
+      - name: Unit and security tests (OCR and interop tests skip with a marker here)
         run: python -m unittest discover -s tests -t . -v
       - name: Dev evaluation with thresholds
         run: python -m dtedoc eval --gate > /dev/null
+      - name: Signature layer evaluation with thresholds
+        run: python -m dtedoc eval-crypto --gate > /dev/null
       - name: Sample XML is reproducible
         run: |
           python -m dtedoc generate --out data/sample
@@ -28,3 +30,28 @@ jobs:
           python -m dtedoc crosscheck data/sample/factura_33_ok.xml data/sample/factura_33_ok.pdf
           if python -m dtedoc crosscheck data/sample/factura_33_ok.xml data/sample/factura_33_pdf_adulterado.pdf; then echo "tampered PDF was not caught"; exit 1; fi
           if python -m dtedoc validate data/sample/ataque_xxe.xml; then echo "XXE file was accepted"; exit 1; fi
+      - name: Signed demo with test keys
+        run: |
+          python -m dtedoc sign-demo --out work/signed
+          python -m dtedoc validate --trust work/signed/trust work/signed/firmado_ok.xml
+          if python -m dtedoc validate --trust work/signed/trust work/signed/firmado_total_adulterado.xml; then echo "tampered signed file was accepted"; exit 1; fi
+
+  extras:
+    # Real OCR (RapidOCR with bundled ONNX models) and an independent XMLDSig library (signxml) as a second opinion.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install core, OCR and interop dependencies
+        run: pip install -r requirements.txt -r requirements-ocr.txt -r requirements-interop.txt
+      - name: All tests with nothing skipped
+        shell: bash
+        run: |
+          python -m unittest discover -s tests -t . -v 2>&1 | tee test.log
+          if grep -q "skipped" test.log; then echo "a test was skipped in the extras job"; exit 1; fi
+      - name: OCR dev evaluation with loose floors
+        run: python -m dtedoc eval-ocr --gate > /dev/null
+      - name: OCR command line on a sample PDF
+        run: python -m dtedoc ocr data/sample/factura_33_ok.pdf
